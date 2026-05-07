@@ -219,7 +219,7 @@ function App() {
             <Search className="w-5 h-5 text-white/70" />
             <input
               type="text"
-              placeholder="Buscar por nombre..."
+              placeholder="Buscar por nombre del canto..."
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
               className="bg-transparent border-none outline-none flex-1 ml-2 text-white placeholder-white/50"
@@ -239,8 +239,8 @@ function App() {
               <button
                 onClick={() => setSelectedCategory(null)}
                 className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${selectedCategory === null
-                    ? 'bg-[#4CB2E5] text-white'
-                    : 'bg-[#4CB2E5]/10 text-[#4CB2E5]'
+                  ? 'bg-[#4CB2E5] text-white'
+                  : 'bg-[#4CB2E5]/10 text-[#4CB2E5]'
                   }`}
               >
                 Todas ({songs.length})
@@ -252,8 +252,8 @@ function App() {
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
                     className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors flex items-center gap-1 ${selectedCategory === cat
-                        ? 'bg-[#4CB2E5] text-white'
-                        : 'bg-[#4CB2E5]/10 text-[#4CB2E5]'
+                      ? 'bg-[#4CB2E5] text-white'
+                      : 'bg-[#4CB2E5]/10 text-[#4CB2E5]'
                       }`}
                   >
                     {cat} <span className="text-[10px] opacity-70">({count})</span>
