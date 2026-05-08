@@ -391,9 +391,6 @@ function App() {
           />
 
           <div className="space-y-4">
-            <h1 className="text-4xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70">
-              LldmCantos
-            </h1>
             <p className="text-lg text-white/70 leading-relaxed">
               {user ? `¡Hola de nuevo!` : 'Bienvenido al himnario digital.'} Explora, busca y lee partituras con la mejor experiencia.
             </p>
