@@ -1,3 +1,26 @@
+/**
+ * Aplicación principal de LldmCantos.
+ *
+ * Este componente gestiona el flujo global de la aplicación:
+ *   1. AuthGate – pantalla de acceso (login, registro, invitado).
+ *   2. LandingPage – bienvenida después de entrar.
+ *   3. Vista principal con buscador, categorías, lista de cantos y PDF.
+ *
+ * Utiliza hooks personalizados para la lógica de autenticación,
+ * obtención de canciones y sincronización de datos del usuario.
+ */
+/**
+ * Archivo: src/App.jsx
+ * Descripción: Componente raíz de la aplicación LldmCantos.
+ * Gestiona el flujo global: AuthGate → LandingPage → Vista principal.
+ * Utiliza hooks personalizados para autenticación, obtención de canciones y datos del usuario.
+ */
+/**
+ * Archivo: src/App.jsx
+ * Descripción: Componente raíz que orquesta el flujo de la aplicación LldmCantos.
+ * Gestiona la navegación entre AuthGate, LandingPage y la vista principal.
+ * Utiliza hooks personalizados para autenticación, gestión de canciones y datos de usuario.
+ */
 import React, { useState, useMemo, useEffect } from 'react';
 import { RefreshCw, AlertTriangle } from 'lucide-react';
 
@@ -25,10 +48,10 @@ function App() {
   const [activeTab, setActiveTab] = useState('cantos'); // cantos, favoritos, historial
   const [searchText, setSearchText] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(null);
-  
+
   const [hasEntered, setHasEntered] = useState(false);
   const [isGuest, setIsGuest] = useState(false);
-  
+
   const [selectedPDF, setSelectedPDF] = useState(null);
   const [showGuestAlert, setShowGuestAlert] = useState(false);
   const [guestAlertData, setGuestAlertData] = useState({ title: '', message: '' });
@@ -94,12 +117,17 @@ function App() {
   }, [filteredSongs, activeTab]);
 
   // Actions
+  /**
+ * Maneja el envío del formulario de autenticación.
+ * @param {Event} e Evento del formulario.
+ * @returns {Promise<void>} Promesa que se resuelve al completar el login o registro.
+ */
   const handleAuthSubmit = async (e) => {
     e.preventDefault();
-    const success = authMode === 'login' 
+    const success = authMode === 'login'
       ? await login(authEmail, authPassword)
       : await register(authEmail, authPassword);
-      
+
     if (success) {
       setAuthModalOpen(false);
       setAuthEmail('');
@@ -108,6 +136,9 @@ function App() {
     }
   };
 
+  /**
+   * Cierra la sesión del usuario y limpia los datos locales.
+   */
   const handleLogout = async () => {
     await logout();
     clearData();
@@ -117,10 +148,10 @@ function App() {
   const handleToggleFavorite = async (songId) => {
     const isAdding = !favorites.includes(songId);
 
-    if (!user && isGuest && isAdding && favorites.length >= 3) {
+    if (!user && isGuest && isAdding && favorites.length >= 5) {
       setGuestAlertData({
         title: 'Límite alcanzado',
-        message: 'Como invitado solo puedes guardar 3 favoritos. ¡Crea una cuenta para guardar todos los que quieras!'
+        message: 'Como invitado solo puedes guardar 5 favoritos. ¡Crea una cuenta para guardar todos los que quieras!'
       });
       setShowGuestAlert(true);
       return;
@@ -152,19 +183,19 @@ function App() {
   if (!user && !isGuest) {
     return (
       <>
-        <AuthGate 
+        <AuthGate
           onLoginClick={() => { setAuthMode('login'); setAuthModalOpen(true); setAuthError(''); }}
           onRegisterClick={() => { setAuthMode('register'); setAuthModalOpen(true); setAuthError(''); }}
           onGuestClick={() => {
             setIsGuest(true);
             setGuestAlertData({
               title: 'Modo Invitado',
-              message: 'Bienvenido. Recuerda que como invitado no podrás ver partituras ni guardar más de 3 favoritos.'
+              message: 'Bienvenido. Recuerda que como invitado no podrás ver partituras ni guardar más de 5 favoritos.'
             });
             setShowGuestAlert(true);
           }}
         />
-        <AuthModal 
+        <AuthModal
           isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)}
           authMode={authMode} setAuthMode={setAuthMode}
           authEmail={authEmail} setAuthEmail={setAuthEmail}
@@ -178,9 +209,9 @@ function App() {
   // FLOW 2: Landing Page
   if (!hasEntered) {
     return (
-      <LandingPage 
-        user={user} 
-        onEnter={() => setHasEntered(true)} 
+      <LandingPage
+        user={user}
+        onEnter={() => setHasEntered(true)}
       />
     );
   }
@@ -244,16 +275,16 @@ function App() {
 
         {/* Tab Views */}
         {activeTab !== 'perfil' && !isLoading && filteredSongs.length > 0 && (
-          <SongList 
-            groupedSongs={groupedSongs} 
-            favorites={favorites} 
-            onToggleFavorite={handleToggleFavorite} 
-            onOpenSong={handleOpenSong} 
+          <SongList
+            groupedSongs={groupedSongs}
+            favorites={favorites}
+            onToggleFavorite={handleToggleFavorite}
+            onOpenSong={handleOpenSong}
           />
         )}
 
         {activeTab === 'perfil' && (
-          <ProfileView 
+          <ProfileView
             user={user}
             favoritesCount={favorites.length}
             historyCount={history.length}
@@ -265,7 +296,7 @@ function App() {
       </main>
 
       {/* Global Modals & Overlays */}
-      <AuthModal 
+      <AuthModal
         isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)}
         authMode={authMode} setAuthMode={setAuthMode}
         authEmail={authEmail} setAuthEmail={setAuthEmail}
@@ -273,7 +304,7 @@ function App() {
         authError={authError} isAuthLoading={isAuthLoading} handleAuth={handleAuthSubmit}
       />
 
-      <GuestAlert 
+      <GuestAlert
         show={showGuestAlert} title={guestAlertData.title} message={guestAlertData.message}
         onClose={() => setShowGuestAlert(false)}
         onRegister={() => {

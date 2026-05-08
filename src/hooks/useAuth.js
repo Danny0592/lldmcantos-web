@@ -1,3 +1,14 @@
+/**
+ * Archivo: src/hooks/useAuth.js
+ * Descripción: Hook que gestiona la autenticación del usuario con Firebase.
+ * Exporta:
+ *   - user: objeto del usuario autenticado (null si no lo está)
+ *   - authError: mensaje de error de autenticación
+ *   - isAuthLoading: bandera de carga durante login/registro
+ *   - login(email, password): inicia sesión
+ *   - register(email, password): crea cuenta nueva
+ *   - logout(): cierra sesión
+ */
 import { useState, useEffect } from 'react';
 import { auth } from '../firebase';
 import {
@@ -19,7 +30,13 @@ export const useAuth = () => {
     return () => unsubscribe();
   }, []);
 
-  const login = async (email, password) => {
+  /**
+ * Inicia sesión con correo y contraseña.
+ * @param {string} email - Dirección de correo del usuario.
+ * @param {string} password - Contraseña del usuario.
+ * @returns {Promise<boolean>} true si la autenticación tuvo éxito, false en caso contrario.
+ */
+const login = async (email, password) => {
     setIsAuthLoading(true);
     setAuthError('');
     try {
@@ -33,7 +50,13 @@ export const useAuth = () => {
     }
   };
 
-  const register = async (email, password) => {
+  /**
+ * Registra una cuenta nueva con correo y contraseña.
+ * @param {string} email - Dirección de correo del nuevo usuario.
+ * @param {string} password - Contraseña del nuevo usuario.
+ * @returns {Promise<boolean>} true si el registro fue exitoso, false en caso de error.
+ */
+const register = async (email, password) => {
     setIsAuthLoading(true);
     setAuthError('');
     try {
@@ -47,7 +70,11 @@ export const useAuth = () => {
     }
   };
 
-  const logout = async () => {
+  /**
+ * Cierra la sesión del usuario actual.
+ * @returns {Promise<void>} Resolución cuando la sesión se ha cerrado.
+ */
+const logout = async () => {
     await signOut(auth);
   };
 
