@@ -1,21 +1,4 @@
 /**
- * Aplicación principal de LldmCantos.
- *
- * Este componente gestiona el flujo global de la aplicación:
- *   1. AuthGate – pantalla de acceso (login, registro, invitado).
- *   2. LandingPage – bienvenida después de entrar.
- *   3. Vista principal con buscador, categorías, lista de cantos y PDF.
- *
- * Utiliza hooks personalizados para la lógica de autenticación,
- * obtención de canciones y sincronización de datos del usuario.
- */
-/**
- * Archivo: src/App.jsx
- * Descripción: Componente raíz de la aplicación LldmCantos.
- * Gestiona el flujo global: AuthGate → LandingPage → Vista principal.
- * Utiliza hooks personalizados para autenticación, obtención de canciones y datos del usuario.
- */
-/**
  * Archivo: src/App.jsx
  * Descripción: Componente raíz que orquesta el flujo de la aplicación LldmCantos.
  * Gestiona la navegación entre AuthGate, LandingPage y la vista principal.
