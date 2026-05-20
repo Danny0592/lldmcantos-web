@@ -7,6 +7,6 @@ import App from './App.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
-    <Analytics />
+    <Analytics mode={import.meta.env.MODE === 'production' ? 'production' : 'development'} />
   </StrictMode>,
 )
