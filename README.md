@@ -21,7 +21,7 @@ servidor API.
 
 - [Aplicación web](https://lldmcantos-web.vercel.app)
 - [Repositorio frontend](https://github.com/Danny0592/lldmcantos-web)
-- [Repositorio backend](https://github.com/Danny0592/LldmWeb)
+- [Repositorio backend](https://github.com/Danny0592/lldmcantos-backend)
 - [API de cantos](https://lldmweb.onrender.com/canciones)
 
 ## Funcionalidades
@@ -294,7 +294,7 @@ Convención propuesta para las ramas:
 | Repositorio | Responsabilidad |
 |---|---|
 | [lldmcantos-web](https://github.com/Danny0592/lldmcantos-web) | Frontend web |
-| [LldmWeb](https://github.com/Danny0592/LldmWeb) | Backend API REST |
+| [lldmcantos-backend](https://github.com/Danny0592/lldmcantos-backend) | Backend API REST |
 
 Ambos repositorios forman parte del ecosistema LLDM Cantos
 y mantienen responsabilidades independientes.
