@@ -104,6 +104,8 @@ lldmcantos-web/
 │
 ├── .gitignore
 ├── eslint.config.js
+├── firebase.json
+├── firestore.rules
 ├── index.html
 ├── package-lock.json
 ├── package.json
@@ -185,29 +187,49 @@ http://localhost:5173
 
 ## Configuración de Firebase
 
-La configuración se encuentra en:
+La inicialización del SDK cliente se encuentra en `src/firebase.js` y la configuración de reglas de seguridad versionadas se encuentra en la raíz del proyecto mediante `firebase.json` y `firestore.rules`.
 
-`src/firebase.js`
+### Servicios utilizados
 
-Servicios utilizados:
+- **Firebase Authentication:** gestiona el registro, inicio y cierre de sesión mediante correo electrónico y contraseña, proporcionando el identificador único (`uid`) de cada usuario autenticado.
+- **Cloud Firestore:** almacena en la nube los favoritos y el historial de cada usuario autenticado. La aplicación utiliza `localStorage` como mecanismo de almacenamiento local complementario en el navegador.
 
-- Firebase Authentication.
-- Cloud Firestore.
+### Dominio autorizado
 
-La autenticación utiliza correo electrónico y contraseña.
+Para el funcionamiento de Firebase Authentication en producción, se debe mantener autorizado el dominio de la aplicación web:
 
-Los favoritos y el historial se almacenan mediante
-documentos asociados al identificador del usuario.
+- `lldmcantos-web.vercel.app`
+
+### Estructura de datos en Cloud Firestore
+
+Los datos del usuario se guardan en la colección `users/{userId}`, donde `userId` corresponde al `uid` asignado por Firebase Authentication:
 
 ```text
 users/
-└── {uid}/
+└── {userId}/
     ├── favorites
     └── history
 ```
 
-También se utiliza LocalStorage para conservar información
-en el navegador.
+- `favorites`: lista de identificadores de cantos marcados como favoritos por el usuario.
+- `history`: lista de identificadores de cantos consultados recientemente por el usuario.
+
+### Control de acceso y archivos de configuración
+
+El acceso a Cloud Firestore se restringe mediante el `uid` del usuario autenticado:
+
+- En `users/{userId}`, únicamente se permiten las operaciones `get`, `create` y `update` cuando existe una sesión activa (`request.auth != null`) y el identificador coincide con el documento solicitado (`request.auth.uid == userId`).
+- Las operaciones `list` y `delete` sobre `users/{userId}` están explícitamente denegadas (`false`).
+- Cualquier otra ruta o documento fuera de `users/{userId}` tiene denegadas tanto la lectura como la escritura (`read, write: if false`).
+
+Responsabilidad de los archivos versionados:
+
+- `firestore.rules`: define y versiona las reglas de seguridad de Cloud Firestore.
+- `firebase.json`: declara la configuración de Firebase en el repositorio y vincula el servicio de Firestore con el archivo `firestore.rules`.
+
+### Sincronización con producción
+
+Es necesario mantener sincronizadas las reglas versionadas en `firestore.rules` con las reglas publicadas en el proyecto de Firebase. Cualquier ajuste realizado en el repositorio debe revisarse y desplegarse de forma controlada, y debe evitarse modificar las reglas directamente en la consola de Firebase sin reflejar el cambio en el repositorio para prevenir desviaciones entre el código versionado y producción.
 
 ## Integración con el backend
 
